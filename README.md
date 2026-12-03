@@ -1,6 +1,6 @@
 # 3D Parallax Effect
 
-Interactive web project with a 3D parallax effect that responds to mouse cursor movement. The effect creates an illusion of depth using multi-layered images and CSS 3D transformations.
+A landing page for the DnD in Berlin community. The forest, headline and Telegram link tilt at different depths in response to pointer movement or touch.
 
 ## Demo
 
@@ -8,12 +8,10 @@ Check out the live demo: [3D Parallax Effect](https://dnd-parallax-3d.netlify.ap
 
 ## Features
 
-- Multi-layered 3D parallax effect
-- Smooth animations with cubic Bezier curves
-- Responsive design using relative measurement units
-- Stylized typography with custom fonts
-- Modern development tools (Vite, ESLint, Stylelint)
-- Component-based architecture
+- Layered 3D artwork, beveled lettering and a raised Telegram button
+- WebP artwork with separate portrait crops
+- Rain and drifting particles loaded after the page
+- Pause control and support for the system reduced-motion setting
 
 ## Technologies
 
@@ -42,7 +40,7 @@ dnd-parallax-3d/
 ├── dist/           - build output (generated)
 ├── package.json    - project configuration
 ├── vite.config.js  - build tool config
-├── .eslintrc.js    - code linting rules
+├── .eslintrc.cjs   - code linting rules
 └── .stylelintrc.json - style linting rules
 ```
 

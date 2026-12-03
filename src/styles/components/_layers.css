@@ -1,51 +1,89 @@
-.layers {
-	perspective: 1000px;
-	overflow: hidden;
+.scene {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
 }
 
-.layers__container {
-	height: 100vh;
-	min-height: 500px;
-	transform-style: preserve-3d;
-	transform: rotateX(var(--move-y)) rotateY(var(--move-x));
-	will-change: transform;
-	transition: transform var(--transition);
+.scene__art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: clamp(720px, 95vmax, 1360px);
 }
 
-.layers__item {
-	position: absolute;
-	inset: -5vw;
-	background-size: cover;
-	background-position: center;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+.scene__world {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transform-style: preserve-3d;
 }
 
-.layers__item--1 {
-	transform: translateZ(-20px) scale(1.06);
+/* The plane offsets are measured from the middle of the scene. The extra
+   image area keeps the far plane covering the viewport at full tilt. */
+.scene__plane {
+  position: absolute;
+  display: block;
+  inset: -10%;
+  transform: translateZ(var(--depth)) scale(var(--plane-scale, 1));
 }
 
-.layers__item--2 {
-	transform: translateZ(80px) scale(.98);
+.scene__plane img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.layers__item--3 {
-	transform: translateZ(180px) scale(.8);
+.scene__plane--sky {
+  --depth: -210px;
+  --plane-scale: 1.24;
+
+  background: #191642;
 }
 
-.layers__item--4 {
-	transform: translateZ(190px) scale(.9);
+.scene__plane--forest {
+  --depth: -65px;
+  --plane-scale: 1.08;
 }
 
-.layers__item--5 {
-	transform: translateZ(300px) scale(.9);
+.scene__plane--mist {
+  --depth: 30px;
+
+  background:
+    radial-gradient(ellipse at 29% 27%, rgb(91 123 248 / 22%), transparent 48%),
+    radial-gradient(ellipse at 69% 63%, rgb(165 110 221 / 16%), transparent 45%);
 }
 
-.layers__item--6 {
-	transform: translateZ(380px);
+.scene__plane--leaves {
+  --depth: 100px;
+  --plane-scale: .97;
 }
 
-.layers__item--4, .layers__item--5, .layers__item--6 {
-	pointer-events: none;
+.scene__plane--weather {
+  --depth: 135px;
+
+  width: 120%;
+  height: 120%;
+}
+
+.scene__plane--weather[hidden] {
+  display: none;
+}
+
+.scene__plane--branches {
+  --depth: 205px;
+  --plane-scale: .92;
+}
+
+.scene__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgb(14 12 38 / 40%), transparent 63%),
+    radial-gradient(ellipse at 48% 38%, transparent 36%, rgb(5 4 22 / 61%) 100%),
+    linear-gradient(180deg, rgb(8 7 28 / 5%) 45%, rgb(8 7 28 / 56%));
 }
